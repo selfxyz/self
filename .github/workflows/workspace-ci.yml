@@ -145,6 +145,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Cache pnpm store
         uses: ./.github/actions/cache-pnpm
         with:
@@ -202,6 +207,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
 
       - name: Cache pnpm store
         uses: ./.github/actions/cache-pnpm
