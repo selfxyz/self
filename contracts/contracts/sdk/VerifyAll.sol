@@ -10,10 +10,10 @@ import {CircuitConstants} from "../constants/CircuitConstants.sol";
 /// @notice A contract for verifying identity proofs and revealing selected data
 /// @dev This contract interacts with IdentityVerificationHub and IdentityRegistry
 contract VerifyAll is AccessControl {
-    /// @notice Critical operations and role management requiring 3/5 multisig consensus
+    /// @notice Critical operations and role management requiring 3/6 multisig consensus
     bytes32 public constant SECURITY_ROLE = keccak256("SECURITY_ROLE");
 
-    /// @notice Standard operations requiring 2/5 multisig consensus
+    /// @notice Standard operations requiring 2/6 multisig consensus
     bytes32 public constant OPERATIONS_ROLE = keccak256("OPERATIONS_ROLE");
 
     IIdentityVerificationHubV1 public hub;
