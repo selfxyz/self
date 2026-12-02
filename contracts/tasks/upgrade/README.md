@@ -176,7 +176,7 @@ The upgrade script automatically deploys and links PoseidonT3 when deploying a n
 
 | Network        | Chain ID | Governance                   | Use Case   |
 | -------------- | -------- | ---------------------------- | ---------- |
-| `celo`         | 42220    | 3/5 security, 2/5 operations | Production |
+| `celo`         | 42220    | 3/6 security, 2/6 operations | Production |
 | `celo-sepolia` | 11142220 | 1/1 single signer            | Testnet    |
 
 ## Configuration
@@ -202,8 +202,8 @@ Multisig addresses are configured per network in `deployments/registry.json`:
       "governance": {
         "securityMultisig": "0x738f...",
         "operationsMultisig": "0x067b...",
-        "securityThreshold": "3/5",
-        "operationsThreshold": "2/5"
+        "securityThreshold": "3/6",
+        "operationsThreshold": "2/6"
       }
     },
     "celo-sepolia": {
