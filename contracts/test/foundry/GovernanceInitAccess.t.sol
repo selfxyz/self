@@ -104,15 +104,31 @@ contract GovernanceInitAccessTest is Test {
         calls[0] = t.initData; // re-run initialize(...)
         calls[1] = abi.encodeWithSignature("initializeGovernance()");
         calls[2] = abi.encodeWithSignature(
-            "initializeOfacProof(address,address,uint256,address)", attacker, attacker, uint256(1), attacker
+            "initializeOfacProof(address,address,uint256,address)",
+            attacker,
+            attacker,
+            uint256(1),
+            attacker
         );
     }
 
     function _assertOnlyDeployerHoldsRoles(Target memory t, address proxy) internal view {
-        assertTrue(IAccessControl(proxy).hasRole(SECURITY_ROLE, deployer), string.concat(t.name, ": deployer SECURITY"));
-        assertTrue(IAccessControl(proxy).hasRole(OPERATIONS_ROLE, deployer), string.concat(t.name, ": deployer OPERATIONS"));
-        assertFalse(IAccessControl(proxy).hasRole(SECURITY_ROLE, attacker), string.concat(t.name, ": attacker SECURITY"));
-        assertFalse(IAccessControl(proxy).hasRole(OPERATIONS_ROLE, attacker), string.concat(t.name, ": attacker OPERATIONS"));
+        assertTrue(
+            IAccessControl(proxy).hasRole(SECURITY_ROLE, deployer),
+            string.concat(t.name, ": deployer SECURITY")
+        );
+        assertTrue(
+            IAccessControl(proxy).hasRole(OPERATIONS_ROLE, deployer),
+            string.concat(t.name, ": deployer OPERATIONS")
+        );
+        assertFalse(
+            IAccessControl(proxy).hasRole(SECURITY_ROLE, attacker),
+            string.concat(t.name, ": attacker SECURITY")
+        );
+        assertFalse(
+            IAccessControl(proxy).hasRole(OPERATIONS_ROLE, attacker),
+            string.concat(t.name, ": attacker OPERATIONS")
+        );
     }
 
     function _assertNoInitializerCallable(Target memory t, address proxy) internal {
@@ -190,7 +206,11 @@ contract GovernanceInitAccessTest is Test {
             address proxy = _deploy(ts[i]);
             vm.prank(attacker);
             vm.expectRevert(
-                abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, attacker, SECURITY_ROLE)
+                abi.encodeWithSelector(
+                    IAccessControl.AccessControlUnauthorizedAccount.selector,
+                    attacker,
+                    SECURITY_ROLE
+                )
             );
             UUPSUpgradeable(proxy).upgradeToAndCall(next[i].impl, "");
         }
