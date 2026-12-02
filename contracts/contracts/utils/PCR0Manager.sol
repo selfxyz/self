@@ -12,10 +12,10 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
  * @custom:version 1.2.0
  */
 contract PCR0Manager is AccessControl {
-    /// @notice Critical operations and role management requiring 3/5 multisig consensus
+    /// @notice Critical operations and role management requiring 3/6 multisig consensus
     bytes32 public constant SECURITY_ROLE = keccak256("SECURITY_ROLE");
 
-    /// @notice Standard operations requiring 2/5 multisig consensus
+    /// @notice Standard operations requiring 2/6 multisig consensus
     bytes32 public constant OPERATIONS_ROLE = keccak256("OPERATIONS_ROLE");
 
     constructor() {

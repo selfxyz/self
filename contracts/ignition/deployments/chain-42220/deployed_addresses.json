@@ -85,7 +85,7 @@
   "DeployAllVerifiers#Verifier_vc_and_disclose_aadhaar": "0x0F8D63A63c8b9467Fa9d5d8e1BB78A0c4Ee45bF0",
   "DeployAadhaarRegistryModule#PoseidonT3": "0xC9B4a92d98dbFC76D440233b8598910cA2da353f",
   "DeployAadhaarRegistryModule#IdentityRegistryAadhaarImplV1": "0x70D543432782D460C96753b52c2aC2797f26924B",
-  "DeployAadhaarRegistryModule#IdentityRegistry": "0xd603Fa8C8f4694E8DD1DcE1f27C0C3fc91e32Ac4",
+  "DeployAadhaarRegistryModule#IdentityRegistry": "0x61473e587319297D197AA33072f2837515D1cA4A",
   "DeployHubV2#IdentityVerificationHub": "0xe57F4773bd9c9d8b6Cd70431117d353298B9f5BF",
   "UpdateHubRegistries#IdentityVerificationHubImplV2": "0xe57F4773bd9c9d8b6Cd70431117d353298B9f5BF",
   "DeployNewHubAndUpgradee#IdentityVerificationHubV2": "0xe57F4773bd9c9d8b6Cd70431117d353298B9f5BF",
