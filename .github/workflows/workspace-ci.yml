@@ -139,7 +139,9 @@ jobs:
         run: echo "Linting completed successfully!"
 
   workspace-format-check:
-    runs-on: ubuntu-latest
+    # TODO: back to ubuntu-latest once SwiftLint is upgraded; the 0.57.1 Linux binary
+    # needs libxml2.so.2, which ubuntu-26.04 no longer ships.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
