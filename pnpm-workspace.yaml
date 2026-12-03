@@ -91,6 +91,9 @@ overrides:
   # releases; not used when consuming relayer-utils), so resolve it from the
   # registry instead. This removes the last blockExoticSubdeps blocker (MT-9).
   node-pre-gyp-github: 1.4.4
+  # relayer-utils only runs node-pre-gyp in its publish scripts, never on install;
+  # 2.x drops the vulnerable tar 6 dependency.
+  '@mapbox/node-pre-gyp@1': ^2.0.3
   # Security floors for transitive deps whose parents pin a vulnerable exact
   # version: @segment/sovran-react-native pins shell-quote 1.8.0, and
   # @angular/build + @angular-devkit/build-angular 20.3.x pin piscina 5.1.3.
