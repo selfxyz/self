@@ -72,7 +72,7 @@
     "@types/react-native-vector-icons": "^6.4.18",
     "@typescript-eslint/eslint-plugin": "^8.44.0",
     "@typescript-eslint/parser": "^8.44.0",
-    "@vitest/ui": "^2.1.8",
+    "@vitest/ui": "^4.1.12",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-import-resolver-typescript": "^3.6.1",
@@ -86,6 +86,6 @@
     "react-dom": "^19.2.0",
     "react-native-svg-transformer": "^1.5.2",
     "typescript": "^5.9.3",
-    "vitest": "^2.1.8"
+    "vitest": "^4.1.12"
   }
 }

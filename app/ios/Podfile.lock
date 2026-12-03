@@ -2291,34 +2291,6 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-compat (2.23.9):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - react-native-date-picker (5.0.13):
     - boost
     - DoubleConversion
@@ -3781,7 +3753,6 @@ DEPENDENCIES:
   - react-native-biometrics (from `../../node_modules/react-native-biometrics`)
   - "react-native-blur (from `../../node_modules/@react-native-community/blur`)"
   - react-native-cloud-storage (from `../../node_modules/react-native-cloud-storage`)
-  - "react-native-compat (from `../../node_modules/@walletconnect/react-native-compat`)"
   - react-native-date-picker (from `../../node_modules/react-native-date-picker`)
   - react-native-get-random-values (from `../../node_modules/react-native-get-random-values`)
   - "react-native-netinfo (from `../../node_modules/@react-native-community/netinfo`)"
@@ -4021,8 +3992,6 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@react-native-community/blur"
   react-native-cloud-storage:
     :path: "../../node_modules/react-native-cloud-storage"
-  react-native-compat:
-    :path: "../../node_modules/@walletconnect/react-native-compat"
   react-native-date-picker:
     :path: "../../node_modules/react-native-date-picker"
   react-native-get-random-values:
@@ -4263,7 +4232,6 @@ SPEC CHECKSUMS:
   react-native-biometrics: 43ed5b828646a7862dbc7945556446be00798e7d
   react-native-blur: b83ffbc5380d8bd2f06804b4b0e848be3507e65c
   react-native-cloud-storage: 70b358ddb1ab755c0093b0077ad7b4b8bcd332b2
-  react-native-compat: bcc3c754c04b17f0f1005ba4ea5252f16fcc7b32
   react-native-date-picker: 64ccae6c3a8104a168cef950fea8e1fe616cda82
   react-native-get-random-values: d16467cf726c618e9c7a8c3c39c31faa2244bbba
   react-native-netinfo: 64f05e94821ee3f3adcd9b67b35c1480e5564915
@@ -4337,6 +4305,6 @@ SPEC CHECKSUMS:
   Yoga: e9fea23bf9b2766818ce9a8df72f584bf5ad36cd
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: d4f0d5ed7e51219f0147c8af3eed40793eb2c559
+PODFILE CHECKSUM: 28d0752a370283a07ebdf9675c4645b4e11c1797
 
 COCOAPODS: 1.16.2

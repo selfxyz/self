@@ -11,14 +11,14 @@ import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/acce
  * Serves as a base for upgradeable implementations.
  *
  * Governance Roles:
- * - SECURITY_ROLE: Security-sensitive operations and role management (3/5 multisig consensus)
- * - OPERATIONS_ROLE: Routine operational tasks (2/5 multisig consensus)
+ * - SECURITY_ROLE: Security-sensitive operations and role management (3/6 multisig consensus)
+ * - OPERATIONS_ROLE: Routine operational tasks (2/6 multisig consensus)
  */
 abstract contract ImplRoot is UUPSUpgradeable, AccessControlUpgradeable {
-    /// @notice Security-sensitive operations requiring 3/5 multisig consensus
+    /// @notice Security-sensitive operations requiring 3/6 multisig consensus
     bytes32 public constant SECURITY_ROLE = keccak256("SECURITY_ROLE");
 
-    /// @notice Routine operations requiring 2/5 multisig consensus
+    /// @notice Routine operations requiring 2/6 multisig consensus
     bytes32 public constant OPERATIONS_ROLE = keccak256("OPERATIONS_ROLE");
 
     // Reserved storage space to allow for layout changes in the future.
