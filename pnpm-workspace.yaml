@@ -126,6 +126,13 @@ overrides:
   'cookie@<0.7.0': ^0.7.0
   'basic-ftp@<6.2.4': ^6.2.4
   'js-cookie@<3.0.7': ^3.0.7
+  # @turnkey/core only uses @walletconnect/sign-client for its WalletConnect
+  # wallet, which it creates when walletConfig.walletConnect is set. The app's
+  # TURNKEY_CONFIG sets no walletConfig, so that code never runs. Stub both
+  # packages out: WalletConnect is under the WalletConnect Community License,
+  # which is not open source. Remove these if the app enables external wallets.
+  '@turnkey/core>@walletconnect/sign-client': npm:empty-npm-package@1.0.0
+  '@turnkey/core>@walletconnect/types': npm:empty-npm-package@1.0.0
   # Ported from yarn `resolutions` during the pnpm migration. Without these,
   # pnpm allows multiple versions of these packages to co-exist (yarn dedupes
   # them via `resolutions`), which inflates Metro's bundle ~3x by bundling
