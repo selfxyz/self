@@ -164,7 +164,7 @@ overrides:
 
 # @selfxyz/euclid lists react-native-blur-effect as a peer, but it is only
 # required by consumers that opt into blur effects. Mark it optional so
-# workspaces that do not install it (e.g. mobile-sdk-demo) don't warn.
+# workspaces that do not install it (e.g. webview-app) don't warn.
 packageExtensions:
   '@selfxyz/euclid@*':
     peerDependenciesMeta:

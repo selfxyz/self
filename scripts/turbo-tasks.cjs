@@ -15,7 +15,6 @@ const EXCLUSIONS = {
   build: [
     '@selfxyz/contracts',
     '@selfxyz/circuits',
-    'mobile-sdk-demo',
     '@selfxyz/kmp-sdk',
     '@selfxyz/kmp-sdk-test-app',
   ],

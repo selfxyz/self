@@ -353,10 +353,10 @@ Consequences to respect when changing versions:
   version list. The two are different, and conflating them is how a peer
   floor gets narrowed past a real consumer:
 
-  | Set                               | Members                                                                                                        |
-  | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-  | Depends on `mobile-sdk-alpha`     | `app`, `mobile-sdk-demo`, `webview-app`, `webview-bridge`                                                      |
-  | Declares `react` + `react-native` | `app`, `mobile-sdk-alpha`, `mobile-sdk-demo`, `rn-mrz-scanner`, `rn-nfc-passport`, `rn-sdk`, `rn-sdk-test-app` |
+  | Set                               | Members                                                                                     |
+  | --------------------------------- | ------------------------------------------------------------------------------------------- |
+  | Depends on `mobile-sdk-alpha`     | `app`, `webview-app`, `webview-bridge`                                                      |
+  | Declares `react` + `react-native` | `app`, `mobile-sdk-alpha`, `rn-mrz-scanner`, `rn-nfc-passport`, `rn-sdk`, `rn-sdk-test-app` |
 
   `webview-app` is the trap: it consumes the SDK and declares `react`
   with **no** `react-native`, so a React peer bump hits it even though it
