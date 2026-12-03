@@ -15,5 +15,30 @@ export default defineConfig({
     // RuleTester which assumes mocha/jest-style globals and is not
     // vitest-compatible.
     exclude: ['node_modules', 'dist', 'eslint-rules/**'],
+    // Two projects so the flow tests can inline @selfxyz/common (which imports the
+    // CommonJS `blakejs` via named exports) for CJS↔ESM interop WITHOUT changing
+    // module resolution for the existing isolated screen/unit tests — inlining it
+    // globally rebuilds shared singletons and breaks provider-mocking tests.
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          exclude: ['node_modules', 'dist', 'eslint-rules/**', 'tests/flows/**'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'flows',
+          include: ['tests/flows/**/*.test.{ts,tsx}'],
+          server: {
+            deps: {
+              inline: ['blakejs', '@zk-kit/eddsa-poseidon', '@selfxyz/common'],
+            },
+          },
+        },
+      },
+    ],
   },
 });

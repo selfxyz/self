@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@selfxyz/webview-app": "workspace:^",
+    "@types/node": "^22.18.3",
     "@types/react": "^19.2.0",
     "react": "^19.2.0",
     "react-native": "0.83.9",
@@ -46,7 +47,7 @@
     "react-native-webview": "13.16.0",
     "tsup": "^8.0.1",
     "typescript": "^5.9.3",
-    "vitest": "^2.1.8"
+    "vitest": "^4.1.12"
   },
   "peerDependencies": {
     "@selfxyz/rn-mrz-scanner": "workspace:^",

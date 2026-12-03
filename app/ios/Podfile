@@ -102,28 +102,6 @@ def using_https_git_auth?
   end
 end
 
-# ── WalletConnect Pay / YttriumWrapper removal ──────────────────────────────
-# react-native-compat v2.23+ bundles WalletConnect Pay which depends on
-# YttriumWrapper (Yttrium UniFFI bindings). The Self app does not use
-# WalletConnect Pay and the binary pod fails to build. Patch the podspec
-# and remove the Pay bridge Swift file before CocoaPods resolves deps.
-wc_compat_dir = File.dirname(`node --print "require.resolve('@walletconnect/react-native-compat/package.json', {paths: ['#{__dir__}/..']})"`.strip)
-wc_podspec = File.join(wc_compat_dir, "react-native-compat.podspec")
-
-if File.exist?(wc_podspec)
-  podspec_text = File.read(wc_podspec)
-  if podspec_text.include?('YttriumWrapper')
-    podspec_text.gsub!(/^\s*s\.dependency\s+"YttriumWrapper".*$/, '  # s.dependency "YttriumWrapper" — removed (not used)')
-    File.write(wc_podspec, podspec_text)
-    Pod::UI.puts "Patched react-native-compat.podspec: removed YttriumWrapper dependency".yellow
-  end
-end
-
-files_removed = Dir.glob(File.join(wc_compat_dir, "ios", "RNWalletConnectPay*")).each do |f|
-  FileUtils.rm(f)
-end
-Pod::UI.puts "Removed WalletConnect Pay source files (not used)".yellow if files_removed.any?
-
 # ── Haptic feedback AudioToolbox fix ────────────────────────────────────────
 # react-native-haptic-feedback uses AudioServicesPlaySystemSound but its
 # podspec doesn't declare the AudioToolbox framework. Patch it.
