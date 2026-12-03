@@ -1,31 +1,38 @@
-import { execSync } from 'child_process';
-import { unlinkSync, writeFileSync } from 'fs';
+import { execFileSync } from 'child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 
 import type { CertificateData } from './dataStructure.js';
 
 export function addOpenSslInfo(
   certificateData: CertificateData,
   pem: string,
-  fileName: string
+  _fileName: string
 ): CertificateData {
-  const baseFileName = fileName.replace('.pem', '');
-  const tempCertPath = `/tmp/${baseFileName}.pem`;
+  const tempDir = mkdtempSync(join(tmpdir(), 'cert-'));
+  const tempCertPath = join(tempDir, 'cert.pem');
 
   const formattedPem = pem.includes('-----BEGIN CERTIFICATE-----')
     ? pem
     : `-----BEGIN CERTIFICATE-----\n${pem}\n-----END CERTIFICATE-----`;
 
-  writeFileSync(tempCertPath, formattedPem);
-
   try {
-    const openSslOutput = execSync(`openssl x509 -in ${tempCertPath} -text -noout`).toString();
+    writeFileSync(tempCertPath, formattedPem);
+    const openSslOutput = execFileSync('openssl', [
+      'x509',
+      '-in',
+      tempCertPath,
+      '-text',
+      '-noout',
+    ]).toString();
     certificateData.rawTxt = openSslOutput;
   } catch (error) {
     console.error(`Error executing OpenSSL command: ${error}`);
     certificateData.rawTxt = 'Error: Unable to generate human-readable format';
   } finally {
     try {
-      unlinkSync(tempCertPath);
+      rmSync(tempDir, { recursive: true, force: true });
     } catch (e) {
       // Ignore cleanup errors
     }
