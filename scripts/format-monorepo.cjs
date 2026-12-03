@@ -27,7 +27,6 @@ runPnpm(['--filter', '@selfxyz/kmp-sdk', 'format'], { GRADLE_USER_HOME: path.joi
 runPnpm(['--filter', '@selfxyz/kmp-sdk-test-app', 'format'], {
   GRADLE_USER_HOME: path.join(root, '.gradle-home'),
 });
-runPnpm(['native-shell:format']);
 runPnpm(
   ['-r', '--if-present', '--filter', '!self-workspace-root', '--filter', '!@selfxyz/kmp-sdk', '--filter', '!@selfxyz/kmp-sdk-test-app', 'run', 'format'],
   { SKIP_BUILD_DEPS: '1' },
