@@ -1,6 +1,5 @@
 import { execFileSync } from 'child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'fs';
-import { tmpdir } from 'os';
 import { join } from 'path';
 
 import type { CertificateData } from './dataStructure.js';
@@ -10,7 +9,7 @@ export function addOpenSslInfo(
   pem: string,
   _fileName: string
 ): CertificateData {
-  const tempDir = mkdtempSync(join(tmpdir(), 'cert-'));
+  const tempDir = mkdtempSync('/tmp/cert-');
   const tempCertPath = join(tempDir, 'cert.pem');
 
   const formattedPem = pem.includes('-----BEGIN CERTIFICATE-----')
