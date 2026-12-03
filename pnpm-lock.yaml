@@ -1485,6 +1485,9 @@ importers:
       '@selfxyz/webview-app':
         specifier: workspace:^
         version: link:../webview-app
+      '@types/node':
+        specifier: ^22.20.1
+        version: 22.20.1
       '@types/react':
         specifier: ^19.2.0
         version: 19.2.15
