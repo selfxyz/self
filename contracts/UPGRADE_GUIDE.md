@@ -23,7 +23,7 @@ npx hardhat upgrade --contract IdentityVerificationHub --network celo --changelo
 
 ### 3. Approve in Safe
 
-The script outputs instructions to submit to the Safe multisig. Once 3/5 signers approve, execute the transaction.
+The script outputs instructions to submit to the Safe multisig. Once 3/6 signers approve, execute the transaction.
 
 ---
 
@@ -31,8 +31,8 @@ The script outputs instructions to submit to the Safe multisig. Once 3/5 signers
 
 | Role              | Threshold | Purpose                              |
 | ----------------- | --------- | ------------------------------------ |
-| `SECURITY_ROLE`   | 3/5       | Contract upgrades, role management   |
-| `OPERATIONS_ROLE` | 2/5       | CSCA root updates, OFAC list updates |
+| `SECURITY_ROLE`   | 3/6       | Contract upgrades, role management   |
+| `OPERATIONS_ROLE` | 2/6       | CSCA root updates, OFAC list updates |
 
 ---
 
@@ -100,7 +100,7 @@ The script automatically:
 
 - Script auto-proposes the transaction
 - Other signers approve in Safe UI
-- Execute once threshold (3/5) is met
+- Execute once threshold (3/6) is met
 
 **If you're not a signer:**
 
@@ -347,7 +347,7 @@ If issues occur after upgrade:
 
 1. Deploy the previous implementation version
 2. Create Safe transaction calling `upgradeToAndCall(previousImpl, "0x")`
-3. Execute with 3/5 multisig approval
+3. Execute with 3/6 multisig approval
 
 ---
 

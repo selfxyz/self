@@ -21,4 +21,4 @@ export const POINTS_SELF_APP_ENDPOINT =
 export const POINTS_SELF_APP_NAME = '✨ Self Points';
 export const POINTS_SELF_APP_SCOPE = 'minimal-disclosure-quest';
 export const POINTS_TOKEN_CONTRACT_ADDRESS =
-  '0xfa6279293dfa5b38486ee179e4ddf6806c517a49'; // gitleaks:allow
+  '0xb489dfec524d5a57d3f0b993ae5ab31df455c334'; // gitleaks:allow

@@ -1,6 +1,7 @@
 {
   "name": "@selfxyz/webview-app",
   "version": "0.0.1-alpha.1",
+  "license": "BUSL-1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -61,7 +62,7 @@
     "prettier": "^3.5.3",
     "typescript": "^5.9.3",
     "vite": "^6.1.0",
-    "vitest": "^2.1.8"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22 <23"

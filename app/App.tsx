@@ -35,7 +35,7 @@ import { SelfClientProvider } from './src/providers/selfClientProvider';
 
 import 'react-native-get-random-values';
 import 'react-native-url-polyfill/auto';
-import '@walletconnect/react-native-compat';
+import 'fast-text-encoding';
 import '@noble/curves/p256';
 import 'sha256-uint8array';
 import '@turnkey/encoding';

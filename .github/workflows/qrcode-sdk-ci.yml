@@ -15,6 +15,9 @@ on:
       - staging
       - main
 
+permissions:
+  contents: read
+
 jobs:
   check_changes:
     runs-on: ubuntu-slim

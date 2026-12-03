@@ -3,6 +3,7 @@
 // NOTE: Converts to Apache-2.0 on 2029-06-11 per LICENSE.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import type { Mock } from 'vitest';
 import { MessageRouter } from '../bridge/MessageRouter';
 import type { BridgeHandler } from '../bridge/types';
 import { BridgeHandlerError } from '../bridge/types';
@@ -20,14 +21,16 @@ function makeRequest(overrides: Record<string, unknown> = {}): string {
   });
 }
 
+type RouterConfig = ConstructorParameters<typeof MessageRouter>[0];
+
 describe('MessageRouter', () => {
-  let sendToWebView: ReturnType<typeof vi.fn>;
-  let onVersionMismatch: ReturnType<typeof vi.fn>;
+  let sendToWebView: Mock<RouterConfig['sendToWebView']>;
+  let onVersionMismatch: Mock<NonNullable<RouterConfig['onVersionMismatch']>>;
   let router: MessageRouter;
 
   beforeEach(() => {
-    sendToWebView = vi.fn();
-    onVersionMismatch = vi.fn();
+    sendToWebView = vi.fn<RouterConfig['sendToWebView']>();
+    onVersionMismatch = vi.fn<NonNullable<RouterConfig['onVersionMismatch']>>();
     router = new MessageRouter({ sendToWebView, onVersionMismatch });
   });
 

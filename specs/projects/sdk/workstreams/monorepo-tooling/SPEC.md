@@ -161,7 +161,7 @@ MT-22 plan first.
 
 | Depends On                                        | Type     | Status   | Notes                                                                                                                                      |
 | ------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| pnpm conversion (PR #2069)                        | Upstream | Landed   | Merged. Root pin has since moved to `pnpm@11.12.0`; read the current value from root `package.json`, not from this table.                  |
+| pnpm conversion (PR #2069)                        | Upstream | Landed   | Merged. Root pin has since moved to `pnpm@11.28.13`; read the current value from root `package.json`, not from this table.                  |
 | `@selfxyz/euclid`                                 | Upstream | Active   | Owns the `BlurView` implementation used by app consumers. App and `mobile-sdk-alpha` are on `^0.6.1` (the 0.x RN lineage, not 1.x web).    |
 | `@zk-email/relayer-utils` / `node-pre-gyp-github` | Override | Resolved | Replaced by registry `node-pre-gyp-github@1.4.4` via `overrides`. No longer a `blockExoticSubdeps` blocker.                                |
 | `circom_tester` (remicolin fork)                  | Override | Open     | **The only remaining `blockExoticSubdeps` blocker.** Resolved by MT-22. Circuits-owned; see the note in the MT-22 plan before touching it. |

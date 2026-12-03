@@ -15,7 +15,7 @@ The repo is pnpm-only. Landed in PR #2069.
 - `packageManager` is pinned at the root and enforced by
   `scripts/check-pnpm-version.mjs` locally and in CI. Read the version from root
   `package.json` rather than trusting a copy here — it has been bumped several
-  times since the cutover (`11.1.1` → `11.5.3` → `11.7.0` → `11.12.0`).
+  times since the cutover (`11.1.1` → `11.5.3` → `11.7.0` → `11.12.0` → `11.28.13`).
 - CI uses `./.github/actions/pnpm-install` and `./.github/actions/cache-pnpm`.
   The yarn-only composites (`cache-yarn`, `yarn-install`, `yarnrc-hash`) are gone.
 - App build scripts (`app/scripts/mobile-ci-build-android.sh`,

@@ -1,0 +1,97 @@
+{
+  "licences": {
+    "LGPL-2.1": {
+      "title": "GNU Lesser General Public License, version 2.1",
+      "file": "licenses/LGPL-2.1.txt"
+    },
+    "GPL-2.0-CE": {
+      "title": "GNU General Public License, version 2, with the Classpath Exception",
+      "file": "licenses/GPL-2.0-with-Classpath-exception.txt"
+    },
+    "Apache-2.0": {
+      "title": "Apache License, version 2.0",
+      "file": "licenses/Apache-2.0.txt"
+    }
+  },
+  "components": {
+    "jmrtd": {
+      "name": "JMRTD",
+      "coordinates": ["org.jmrtd:jmrtd"],
+      "copyright": ["Copyright (C) 2006 - 2025  The JMRTD team"],
+      "licence_statement": "Licensed under the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.",
+      "licences": ["LGPL-2.1"],
+      "homepage": "https://jmrtd.org",
+      "source": [
+        "https://repo1.maven.org/maven2/org/jmrtd/jmrtd/ (sources jar for each version)",
+        "https://sourceforge.net/projects/jmrtd/"
+      ]
+    },
+    "scuba": {
+      "name": "SCUBA (Smart Card Utils)",
+      "coordinates": [
+        "net.sf.scuba:scuba-smartcards",
+        "net.sf.scuba:scuba-sc-android"
+      ],
+      "copyright": ["Copyright (C) 2009 - 2023  The SCUBA team."],
+      "licence_statement": "Licensed under the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.",
+      "licences": ["LGPL-2.1", "GPL-2.0-CE"],
+      "extra": [
+        "The files net/sf/scuba/smartcards/CommandAPDU.java and net/sf/scuba/smartcards/ResponseAPDU.java in scuba-smartcards carry a different notice:",
+        "",
+        "  Copyright (c) 2005, 2006, Oracle and/or its affiliates. All rights reserved.",
+        "  This code is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License version 2 only, as published by the Free Software Foundation. Oracle designates this particular file as subject to the \"Classpath\" exception as provided by Oracle in the LICENSE file that accompanied this code."
+      ],
+      "homepage": "https://sourceforge.net/projects/scuba/",
+      "source": [
+        "https://repo1.maven.org/maven2/net/sf/scuba/scuba-smartcards/ (sources jar for each version)",
+        "https://sourceforge.net/projects/scuba/"
+      ]
+    },
+    "cert-cvc": {
+      "name": "CERT-CVC: EAC Card Verifiable Certificate Library",
+      "coordinates": ["org.ejbca.cvc:cert-cvc"],
+      "copyright": [
+        "Swedish National Police Board; PrimeKey Solutions AB (vendors named in the artifact's POM and manifest)."
+      ],
+      "licence_statement": "This software is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or any later version.",
+      "licences": ["LGPL-2.1"],
+      "homepage": "https://www.ejbca.org",
+      "source": [
+        "https://repo1.maven.org/maven2/org/ejbca/cvc/cert-cvc/ (sources jar for each version)"
+      ]
+    },
+    "jna": {
+      "name": "Java Native Access (JNA)",
+      "coordinates": ["net.java.dev.jna:jna"],
+      "copyright": [],
+      "licence_statement": "Java Native Access (JNA) is licensed under the LGPL, version 2.1 or later, or (from version 4.0 onward) the Apache License, version 2.0. You can freely decide which license you want to apply to the project.",
+      "licences": ["Apache-2.0"],
+      "extra": ["Self distributes JNA under the Apache License, version 2.0."],
+      "homepage": "https://github.com/java-native-access/jna",
+      "source": [
+        "https://github.com/java-native-access/jna",
+        "https://repo1.maven.org/maven2/net/java/dev/jna/jna/ (sources jar for each version)"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "title": "Self Android app",
+      "relation": "The Self Android app includes the following third-party libraries, unmodified.",
+      "components": ["jmrtd", "scuba", "cert-cvc", "jna"],
+      "output": "app/android/app/src/main/assets/licenses/third-party-notices.txt"
+    },
+    {
+      "title": "@selfxyz/mobile-sdk-alpha",
+      "relation": "The Android module of @selfxyz/mobile-sdk-alpha depends on the following third-party libraries, unmodified. Apps that build it include them.",
+      "components": ["jmrtd", "scuba", "cert-cvc"],
+      "output": "packages/mobile-sdk-alpha/THIRD_PARTY_NOTICES.txt"
+    },
+    {
+      "title": "Self KMP SDK (xyz.self.sdk:shared)",
+      "relation": "The Android target of the Self KMP SDK depends on the following third-party libraries, unmodified. Apps that use it include them.",
+      "components": ["jmrtd", "scuba", "cert-cvc"],
+      "output": "packages/kmp-sdk/shared/src/androidMain/assets/licenses/self-sdk-third-party-notices.txt"
+    }
+  ]
+}
