@@ -3,6 +3,7 @@
 // NOTE: Converts to Apache-2.0 on 2029-06-11 per LICENSE.
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { MockInstance } from 'vitest';
 
 vi.mock('react-native', () => ({
   Platform: { OS: 'android' },
@@ -170,7 +171,7 @@ describe('validateApduCommand', () => {
 describe('NfcHandler', () => {
   let handler: NfcHandler;
   let router: MessageRouter;
-  let pushEventSpy: ReturnType<typeof vi.spyOn>;
+  let pushEventSpy: MockInstance<MessageRouter['pushEvent']>;
   let mockNfc: ReturnType<typeof createMockNfc>;
 
   beforeEach(() => {
