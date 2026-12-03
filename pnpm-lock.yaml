@@ -528,6 +528,9 @@ importers:
       eslint-plugin-sort-exports:
         specifier: ^0.9.1
         version: 0.9.1(eslint@8.57.1(supports-color@8.1.1))
+      find-yarn-workspace-root:
+        specifier: ^2.0.0
+        version: 2.0.0
       hermes-eslint:
         specifier: ^0.33.3
         version: 0.33.3
@@ -11477,6 +11480,9 @@ packages:
 
   find-value@1.0.13:
     resolution: {integrity: sha512-epNL4mnl3HUYrwVQtZ8s0nxkE4ogAoSqO1V1fa670Ww1fXp8Yr74zNS9Aib/vLNf0rq0AF/4mboo7ev5XkikXQ==}
+
+  find-yarn-workspace-root@2.0.0:
+    resolution: {integrity: sha512-1IMnbjt4KzsQfnhnzNd8wUEgXZ44IzZaZmnLYx7D5FZlaHt2gW20Cri8Q+E/t5tIj4+epTBub+2Zxu/vNILzqQ==}
 
   firebase@11.3.1:
     resolution: {integrity: sha512-P4YVFM0Bm2d8aO61SCEMF8E1pYgieGLrmr/LFw7vs6sAMebwuwHt+Wug+1qL2fhAHWPwpWbCLsdJH8NQ+4Sw8Q==}
@@ -29648,6 +29654,10 @@ snapshots:
       path-exists: 4.0.0
 
   find-value@1.0.13: {}
+
+  find-yarn-workspace-root@2.0.0:
+    dependencies:
+      micromatch: 4.0.8
 
   firebase@11.3.1(@react-native-async-storage/async-storage@2.2.0(react-native@0.83.9(@babel/core@7.29.13(supports-color@8.1.1))(@react-native-community/cli@20.1.3(supports-color@8.1.1)(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))):
     dependencies:

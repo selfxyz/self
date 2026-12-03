@@ -222,6 +222,7 @@
     "eslint-plugin-prettier": "^5.5.5",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-sort-exports": "^0.9.1",
+    "find-yarn-workspace-root": "^2.0.0",
     "hermes-eslint": "^0.33.3",
     "jest": "^30.4.2",
     "prettier": "^3.8.3",
