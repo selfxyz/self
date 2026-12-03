@@ -198,9 +198,6 @@ importers:
       '@turnkey/react-native-wallet-kit':
         specifier: 1.1.5
         version: 1.1.5(28f5c7df5892c02f9ff0ae064e7298d3)
-      '@walletconnect/react-native-compat':
-        specifier: ^2.23.9
-        version: 2.23.9(f458058afb34c08b1e49ef6d57e02a70)
       '@xstate/react':
         specifier: ^5.0.5
         version: 5.0.5(@types/react@19.2.15)(react@19.2.6)(xstate@5.31.1)
@@ -240,6 +237,9 @@ importers:
       expo-store-review:
         specifier: 55.0.17
         version: 55.0.17(expo@55.0.20)(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))
+      fast-text-encoding:
+        specifier: ^1.0.6
+        version: 1.0.6
       lottie-react-native:
         specifier: 7.3.6
         version: 7.3.6(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))(react@19.2.6)
@@ -8889,18 +8889,6 @@ packages:
   '@walletconnect/logger@3.0.2':
     resolution: {integrity: sha512-7wR3wAwJTOmX4gbcUZcFMov8fjftY05+5cO/d4cpDD8wDzJ+cIlKdYOXaXfxHLSYeDazMXIsxMYjHYVDfkx+nA==}
 
-  '@walletconnect/react-native-compat@2.23.9':
-    resolution: {integrity: sha512-lR5CCtI8zEQNAFQVjURifN2uA3ujx3+80wzF5r/CldJ/c064Edbkyim3YeskDNVdUjUm2/ModeP5n/LYkfGAVQ==}
-    peerDependencies:
-      '@react-native-async-storage/async-storage': '*'
-      '@react-native-community/netinfo': '*'
-      expo-application: '*'
-      react-native: 0.83.9
-      react-native-get-random-values: '*'
-    peerDependenciesMeta:
-      expo-application:
-        optional: true
-
   '@walletconnect/relay-api@1.0.11':
     resolution: {integrity: sha512-tLPErkze/HmC9aCmdZOhtVmYZq1wKfWTJtygQHoWtgg722Jd4homo54Cs4ak2RUFUZIGO2RsOpIcWipaua5D5Q==}
 
@@ -14849,11 +14837,6 @@ packages:
     resolution: {integrity: sha512-B3gYc7WztcOT4N54AtUutbe0Nuqqh/nkresY0fAXzUHYLsWuIu/yGiCCD3DKfAs6GLv5LFtWTu7N333Q+e3bkg==}
     peerDependencies:
       react: ^19.2.0
-      react-native: 0.83.9
-
-  react-native-url-polyfill@2.0.0:
-    resolution: {integrity: sha512-My330Do7/DvKnEvwQc0WdcBnFPploYKp9CYlefDXzIdEaA+PAhDYllkvGeEroEzvc4Kzzj2O4yVdz8v6fjRvhA==}
-    peerDependencies:
       react-native: 0.83.9
 
   react-native-url-polyfill@3.0.0:
@@ -26481,18 +26464,6 @@ snapshots:
       '@walletconnect/safe-json': 1.0.2
       pino: 10.0.0
 
-  '@walletconnect/react-native-compat@2.23.9(f458058afb34c08b1e49ef6d57e02a70)':
-    dependencies:
-      '@react-native-async-storage/async-storage': 2.2.0(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))
-      '@react-native-community/netinfo': 11.5.2(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))(react@19.2.6)
-      events: 3.3.0
-      fast-text-encoding: 1.0.6
-      react-native: 0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1)
-      react-native-get-random-values: 1.11.0(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))
-      react-native-url-polyfill: 2.0.0(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1))
-    optionalDependencies:
-      expo-application: 55.0.14(expo@55.0.20)
-
   '@walletconnect/relay-api@1.0.11':
     dependencies:
       '@walletconnect/jsonrpc-types': 1.0.4
@@ -34426,11 +34397,6 @@ snapshots:
       react: 19.2.6
       react-native: 0.83.9(@babel/core@7.29.0)(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0))(@types/react@19.2.15)(react@19.2.6)
       warn-once: 0.1.1
-
-  react-native-url-polyfill@2.0.0(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1)):
-    dependencies:
-      react-native: 0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1)
-      whatwg-url-without-unicode: 8.0.0-3
 
   react-native-url-polyfill@3.0.0(react-native@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.1.3(typescript@5.9.3))(@react-native/metro-config@0.83.9(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.15)(react@19.2.6)(supports-color@8.1.1)):
     dependencies:
