@@ -28,7 +28,10 @@
     },
     "scuba": {
       "name": "SCUBA (Smart Card Utils)",
-      "coordinates": ["net.sf.scuba:scuba-smartcards", "net.sf.scuba:scuba-sc-android"],
+      "coordinates": [
+        "net.sf.scuba:scuba-smartcards",
+        "net.sf.scuba:scuba-sc-android"
+      ],
       "copyright": ["Copyright (C) 2009 - 2023  The SCUBA team."],
       "licence_statement": "Licensed under the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.",
       "licences": ["LGPL-2.1", "GPL-2.0-CE"],
@@ -47,7 +50,9 @@
     "cert-cvc": {
       "name": "CERT-CVC: EAC Card Verifiable Certificate Library",
       "coordinates": ["org.ejbca.cvc:cert-cvc"],
-      "copyright": ["Swedish National Police Board; PrimeKey Solutions AB (vendors named in the artifact's POM and manifest)."],
+      "copyright": [
+        "Swedish National Police Board; PrimeKey Solutions AB (vendors named in the artifact's POM and manifest)."
+      ],
       "licence_statement": "This software is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or any later version.",
       "licences": ["LGPL-2.1"],
       "homepage": "https://www.ejbca.org",
