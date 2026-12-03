@@ -24,10 +24,12 @@ describe('nativeEvents bridge (react-native)', () => {
 
     vi.doMock('react-native', () => ({
       NativeModules: { TestModule: { addListener: vi.fn(), removeListeners: vi.fn() } },
-      NativeEventEmitter: vi.fn(() => ({
-        addListener: addListenerMock,
-        removeListener: removeListenerMock,
-      })),
+      NativeEventEmitter: vi.fn(function () {
+        return {
+          addListener: addListenerMock,
+          removeListener: removeListenerMock,
+        };
+      }),
     }));
 
     vi.resetModules();
@@ -47,10 +49,12 @@ describe('nativeEvents bridge (react-native)', () => {
 
   it('caches emitter per module', async () => {
     const addListenerMock = vi.fn(() => ({ remove: vi.fn() }));
-    const NativeEventEmitterMock = vi.fn(() => ({
-      addListener: addListenerMock,
-      removeListener: vi.fn(),
-    }));
+    const NativeEventEmitterMock = vi.fn(function () {
+      return {
+        addListener: addListenerMock,
+        removeListener: vi.fn(),
+      };
+    });
 
     vi.doMock('react-native', () => ({
       NativeModules: { TestModule: { addListener: vi.fn(), removeListeners: vi.fn() } },
