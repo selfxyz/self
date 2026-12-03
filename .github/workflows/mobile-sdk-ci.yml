@@ -8,6 +8,9 @@ on:
       - ".github/actions/**"
       - ".github/CI_FORCE_RUN"
 
+permissions:
+  contents: read
+
 jobs:
   # Build dependencies once and cache for other jobs
   build:
