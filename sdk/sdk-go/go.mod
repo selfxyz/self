@@ -1,13 +1,11 @@
 module github.com/selfxyz/self/sdk/sdk-go
 
-go 1.23.0
-
-toolchain go1.23.12
+go 1.25.0
 
 require (
 	github.com/ethereum/go-ethereum v1.16.2
 	github.com/iden3/go-iden3-crypto v0.0.17
-	golang.org/x/crypto v0.36.0
+	golang.org/x/crypto v0.52.0
 )
 
 require (
@@ -31,5 +29,5 @@ require (
 	github.com/tklauser/go-sysconf v0.3.12 // indirect
 	github.com/tklauser/numcpus v0.6.1 // indirect
 	golang.org/x/sync v0.12.0 // indirect
-	golang.org/x/sys v0.31.0 // indirect
+	golang.org/x/sys v0.45.0 // indirect
 )
