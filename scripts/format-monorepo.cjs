@@ -24,10 +24,7 @@ function runPnpm(args, env = {}) {
 runPnpm(['format:root'], { SKIP_BUILD_DEPS: '1' });
 runPnpm(['format:github']);
 runPnpm(['--filter', '@selfxyz/kmp-sdk', 'format'], { GRADLE_USER_HOME: path.join(root, '.gradle-home') });
-runPnpm(['--filter', '@selfxyz/kmp-sdk-test-app', 'format'], {
-  GRADLE_USER_HOME: path.join(root, '.gradle-home'),
-});
 runPnpm(
-  ['-r', '--if-present', '--filter', '!self-workspace-root', '--filter', '!@selfxyz/kmp-sdk', '--filter', '!@selfxyz/kmp-sdk-test-app', 'run', 'format'],
+  ['-r', '--if-present', '--filter', '!self-workspace-root', '--filter', '!@selfxyz/kmp-sdk', 'run', 'format'],
   { SKIP_BUILD_DEPS: '1' },
 );
