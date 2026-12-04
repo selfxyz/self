@@ -49,9 +49,6 @@ contracts/out/
 contracts/cache_forge/
 contracts/broadcast/
 
-# Keep RN test app config files tracked (global gitignore may ignore *.config.*)
-!packages/rn-sdk-test-app/metro.config.cjs
-!packages/rn-sdk-test-app/react-native.config.cjs
 # Isolated Gradle home for format tasks
 .gradle-home/
 
