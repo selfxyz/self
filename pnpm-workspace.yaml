@@ -6,6 +6,13 @@ minimumReleaseAgeExclude:
   - '@selfxyz/anon-aadhaar-core'
   - '@selfxyz/euclid'
   - '@selfxyz/euclid-core'
+  # Security fixes released inside the quarantine window (critical: 7 days,
+  # high: 30 days). Exact versions only; drop each once it is 14 days old.
+  - cross-spawn@7.1.2
+  - tar@7.5.24
+  - websocket-driver@0.8.2
+  - node-forge@1.4.4
+  - terser@5.51.4
 
 packages:
   - app
@@ -117,7 +124,10 @@ overrides:
   'postcss@>=8.0.0 <8.5.23': ^8.5.23
   'qs@>=6.7.0 <6.16.1': ^6.16.1
   '@grpc/grpc-js@>=1.9.0 <1.13.6': ^1.13.6
-  'websocket-driver@<0.8.0': ^0.8.0
+  'websocket-driver@<0.8.2': 0.8.2
+  'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
+  'node-forge@<1.4.4': 1.4.4
+  'terser@>=5.0.0 <5.51.4': 5.51.4
   'glob@>=13.0.0 <13.0.7': ^13.0.7
   # Cross-major security floors for dev/build tooling only, each checked against
   # the consumer's call sites: mocha's parallel runner (serialize-javascript 7
@@ -132,6 +142,9 @@ overrides:
   'basic-ftp@<6.2.4': ^6.2.4
   'js-cookie@<3.0.7': ^3.0.7
   'diff@>=6.0.0 <8.0.3': ^8.0.3
+  # Not tar 8: its stream extract API breaks node-gyp and pacote, and no
+  # upstream consumer supports it yet.
+  'tar@>=7.0.0 <7.5.24': 7.5.24
   # @turnkey/core only uses @walletconnect/sign-client for its WalletConnect
   # wallet, which it creates when walletConfig.walletConnect is set. The app's
   # TURNKEY_CONFIG sets no walletConfig, so that code never runs. Stub both
