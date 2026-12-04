@@ -29,7 +29,7 @@
     "prepublishOnly": "pnpm build",
     "test": "pnpm copy-assets && tsup && vitest run",
     "typecheck": "tsc --noEmit",
-    "types": "tsup"
+    "types": "tsc --noEmit"
   },
   "dependencies": {
     "@selfxyz/webview-bridge": "workspace:^"

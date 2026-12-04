@@ -17,11 +17,10 @@ const EXCLUSIONS = {
     '@selfxyz/circuits',
     'mobile-sdk-demo',
     '@selfxyz/kmp-sdk',
-    '@selfxyz/kmp-sdk-test-app',
   ],
   types: ['@selfxyz/contracts', '@selfxyz/common', '@selfxyz/mobile-app'],
-  test: ['@selfxyz/kmp-sdk', '@selfxyz/kmp-sdk-test-app'],
-  lint: ['@selfxyz/kmp-sdk', '@selfxyz/kmp-sdk-test-app'],
+  test: ['@selfxyz/kmp-sdk'],
+  lint: ['@selfxyz/kmp-sdk'],
 };
 
 const task = process.argv[2];
