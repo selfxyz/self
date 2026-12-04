@@ -109,7 +109,6 @@ Group changes into categories based on what was modified:
 - **WebView app** — changes under `packages/webview-app/`
 - **WebView bridge** — changes under `packages/webview-bridge/`
 - **KMP SDK** — changes under `packages/kmp-sdk/`
-- **Native shells** — changes under `packages/native-shell-android/` or `packages/native-shell-ios/`
 - **RN SDK** — changes under `packages/rn-sdk/`
 - **Noir circuits** — changes under `noir/` or `circuits/`
 - **Contracts** — changes under `contracts/`
@@ -170,7 +169,7 @@ Output the complete PR body using this format:
 Omit the "Linear Issues" section if none were found.
 Omit the "Figma" section if no Figma links were found.
 
-If the diff touches native paths (`app/`, `packages/native-shell-*`, `packages/kmp-sdk/`, iOS/Android project files), append this checklist to the Test Plan section:
+If the diff touches native paths (`app/`, `packages/kmp-sdk/`, iOS/Android project files), append this checklist to the Test Plan section:
 
 ```markdown
 ### Native Consolidation Checklist
