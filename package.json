@@ -17,11 +17,9 @@
   "scripts": {
     "audit:tech-debt": "node scripts/audit/tech-debt-baseline.mjs",
     "build": "node scripts/turbo-tasks.cjs build",
-    "build:demo": "pnpm --filter mobile-sdk-demo build",
     "build:mobile-sdk": "pnpm --filter @selfxyz/mobile-sdk-alpha build",
     "check:rn-types-pin": "node scripts/check-rn-types-pin.cjs",
     "check:versions": "node scripts/check-package-versions.mjs",
-    "demo:mobile": "pnpm build:mobile-sdk && pnpm build:demo && pnpm --filter mobile-sdk-demo start",
     "docstrings": "pnpm docstrings:app && pnpm docstrings:sdk",
     "docstrings:app": "pnpm tsx scripts/docstring-report.ts \"app/src/**/*.{ts,tsx}\" --label \"Mobile App\" --write-report docs/coverage/app.json",
     "docstrings:sdk": "pnpm tsx scripts/docstring-report.ts \"packages/mobile-sdk-alpha/src/**/*.{ts,tsx}\" --label \"Mobile SDK Alpha\" --write-report docs/coverage/sdk.json",

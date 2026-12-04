@@ -168,11 +168,6 @@ const config = {
       new RegExp('packages/rn-sdk/node_modules/react-native(/|$)'),
       new RegExp('packages/rn-sdk/node_modules/scheduler(/|$)'),
       new RegExp('packages/rn-sdk/node_modules/react-native-webview(/|$)'),
-      new RegExp('packages/mobile-sdk-demo/node_modules/react(/|$)'),
-      new RegExp('packages/mobile-sdk-demo/node_modules/react-dom(/|$)'),
-      new RegExp('packages/mobile-sdk-demo/node_modules/react-native(/|$)'),
-      new RegExp('packages/mobile-sdk-demo/node_modules/scheduler(/|$)'),
-      new RegExp('packages/mobile-sdk-demo/node_modules/react-native-svg(/|$)'),
     ],
     // Enable automatic workspace package resolution
     enableGlobalPackages: true,
