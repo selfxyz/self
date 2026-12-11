@@ -1,6 +1,7 @@
 {
   "name": "@selfxyz/kmp-sdk",
   "version": "0.0.1-alpha",
+  "license": "BUSL-1.1",
   "private": true,
   "scripts": {
     "build": "./gradlew :shared:assemble",
