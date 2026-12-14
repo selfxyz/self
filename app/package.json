@@ -1,6 +1,6 @@
 {
   "name": "@selfxyz/mobile-app",
-  "version": "2.9.33",
+  "version": "2.9.34",
   "private": true,
   "type": "module",
   "main": "index.js",
