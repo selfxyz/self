@@ -77,12 +77,28 @@ class QRScannerBridge: NSObject {
 }
 
 /// Decrypts and rasterizes an e-Aadhaar PDF, then locates the Secure QR code.
-/// The QR sits middle-right on the first page and lower-right on the last page;
-/// we try a full-page decode first and fall back to a high-DPI crop of those
-/// regions.
+///
+/// The Secure QR's size and position vary across e-Aadhaar layouts; in the
+/// current UIDAI layout it is drawn only ~91 pt wide (twice) on a single Letter
+/// page, which is below CIDetector's decode threshold at low DPI (#2312). We
+/// decode the whole page at a high DPI first, then re-render an overlapping tile
+/// grid straight from the PDF at an even higher DPI. Rendering tiles from the
+/// PDF (instead of upscaling the full-page raster) adds real detail from the
+/// embedded QR image. This mirrors PdfQrHelper.kt on Android.
 enum PdfQRScanner {
-  private static let fullPageScale: CGFloat = 220.0 / 72.0
-  private static let cropUpscale: CGFloat = 2.0
+  // 220 DPI decodes 0 QRs on the current layout; 250+ decodes, 400+ decodes both copies.
+  private static let fullPageDPI: CGFloat = 400
+  // A 0.4-page Letter tile at 800 DPI is ~9.6 MP, leaving headroom for layouts
+  // that draw the Secure QR smaller than the current ~91 pt.
+  private static let tileDPI: CGFloat = 800
+  // Per-render pixel budget (~64 MB at 4 bytes/pixel; Letter and A4 fit at
+  // fullPageDPI). Anything larger renders at a proportionally lower DPI
+  // instead of risking a memory kill.
+  private static let maxPixels: CGFloat = 16_000_000
+
+  // Overlapping 3x3 tile grid (same as PdfQrHelper.kt), normalized, top-left origin.
+  private static let tileStarts: [CGFloat] = [0.0, 0.3, 0.6]
+  private static let tileSize: CGFloat = 0.4
 
   // The Aadhaar Secure QR is a long numeric string; pages also carry
   // unrelated QRs (e.g. app-download links) that must not end the search.
@@ -101,62 +117,77 @@ enum PdfQRScanner {
     let pageCount = document.pageCount
     guard pageCount > 0 else { return nil }
 
-    let firstIndex = 0
-    let lastIndex = pageCount - 1
-    // (pageIndex, normalized top-left-origin crop rect)
-    let candidates: [(Int, CGRect)] = [
-      (firstIndex, CGRect(x: 0.48, y: 0.22, width: 0.52, height: 0.56)),
-      (lastIndex, CGRect(x: 0.48, y: 0.52, width: 0.52, height: 0.48)),
-    ]
+    let pageIndices = pageCount == 1 ? [0] : [0, pageCount - 1]
+    let pages = pageIndices.compactMap { document.page(at: $0) }
+    let detector = QRImageDecoder.makeDetector()
+    let fullPage = CGRect(x: 0, y: 0, width: 1, height: 1)
 
-    var fullPageCache: [Int: UIImage] = [:]
-    func fullPage(_ index: Int) -> UIImage? {
-      if let cached = fullPageCache[index] { return cached }
-      guard let page = document.page(at: index) else { return nil }
-      let image = renderPage(page, scale: fullPageScale)
-      fullPageCache[index] = image
-      return image
+    func decode(_ page: PDFPage, region: CGRect, dpi: CGFloat) -> String? {
+      // Release each multi-megapixel render before the next one; this runs on a
+      // GCD queue whose autorelease pool only drains when the whole block ends.
+      autoreleasepool { () -> String? in
+        guard let image = renderPage(page, region: region, dpi: dpi) else { return nil }
+        return QRImageDecoder.decodeAll(image, detector: detector).first(where: isAadhaarSecureQr)
+      }
     }
 
-    // 1) Full-page decode on each unique page.
-    var triedPages = Set<Int>()
-    for (index, _) in candidates {
-      guard !triedPages.contains(index) else { continue }
-      triedPages.insert(index)
-      if let image = fullPage(index),
-         let qr = QRImageDecoder.decodeAll(image).first(where: isAadhaarSecureQr) {
+    // 1) Full-page decode on each candidate page.
+    for page in pages {
+      if let qr = decode(page, region: fullPage, dpi: fullPageDPI) {
         return qr
       }
     }
 
-    // 2) High-DPI crop of the hinted region as a fallback.
-    for (index, rect) in candidates {
-      guard let image = fullPage(index),
-            let cropped = QRImageDecoder.crop(image, normRect: rect, upscale: cropUpscale)
-      else { continue }
-      if let qr = QRImageDecoder.decodeAll(cropped).first(where: isAadhaarSecureQr) {
-        return qr
+    // 2) Overlapping tiles rendered at a higher DPI as a fallback.
+    for page in pages {
+      for y in tileStarts {
+        for x in tileStarts {
+          let tile = CGRect(x: x, y: y, width: tileSize, height: tileSize)
+          if let qr = decode(page, region: tile, dpi: tileDPI) {
+            return qr
+          }
+        }
       }
     }
 
     return nil
   }
 
-  private static func renderPage(_ page: PDFPage, scale: CGFloat) -> UIImage {
+  /// Renders `region` (normalized, top-left origin) of the page's media box at
+  /// `dpi`, capped to `maxPixels`.
+  private static func renderPage(_ page: PDFPage, region: CGRect, dpi: CGFloat) -> UIImage? {
+    guard let pageRef = page.pageRef else { return nil }
     let bounds = page.bounds(for: .mediaBox)
-    let size = CGSize(width: bounds.width * scale, height: bounds.height * scale)
+    let regionWidth = bounds.width * region.width
+    let regionHeight = bounds.height * region.height
+    guard regionWidth > 0, regionHeight > 0 else { return nil }
+
+    let scale = min(dpi / 72.0, (maxPixels / (regionWidth * regionHeight)).squareRoot())
+    let size = CGSize(
+      width: (regionWidth * scale).rounded(.down),
+      height: (regionHeight * scale).rounded(.down)
+    )
+    guard size.width >= 1, size.height >= 1 else { return nil }
+
+    // PDF user space has a bottom-left origin; the region's bottom-left corner
+    // must land on the image's bottom-left corner after the flip below.
+    let originX = bounds.minX + region.minX * bounds.width
+    let originY = bounds.maxY - region.minY * bounds.height - regionHeight
+
     let format = UIGraphicsImageRendererFormat()
     format.scale = 1
+    format.opaque = true
+    // Keep 8 bits per channel; the automatic range can pick a 16-bit wide-color
+    // buffer on P3 devices, doubling memory for no decoding benefit.
+    format.preferredRange = .standard
     return UIGraphicsImageRenderer(size: size, format: format).image { context in
       let cg = context.cgContext
-      UIColor.white.set()
+      UIColor.white.setFill()
       cg.fill(CGRect(origin: .zero, size: size))
       cg.translateBy(x: 0, y: size.height)
       cg.scaleBy(x: scale, y: -scale)
-      cg.translateBy(x: -bounds.minX, y: -bounds.minY)
-      if let pageRef = page.pageRef {
-        cg.drawPDFPage(pageRef)
-      }
+      cg.translateBy(x: -originX, y: -originY)
+      cg.drawPDFPage(pageRef)
     }
   }
 }
