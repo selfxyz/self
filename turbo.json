@@ -52,11 +52,6 @@
       "inputs": ["$TURBO_DEFAULT$"],
       "outputs": ["dist/**", "assets/self-wallet/**"]
     },
-    "@selfxyz/rn-sdk-test-app#build": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$"],
-      "outputs": []
-    },
     "@selfxyz/core#build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$"],
