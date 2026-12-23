@@ -1,4 +1,5 @@
 import { unpackReveal } from '@selfxyz/common/utils/circuits/formatOutputs';
+import type { BigNumberish } from 'ethers';
 
 function trimu0000(unpackedReveal: string[]): string[] {
   return unpackedReveal.filter((value) => value !== '\u0000');
@@ -20,4 +21,21 @@ export function unpackForbiddenCountriesList(forbiddenCountriesList_packed: stri
     }
   }
   return countries;
+}
+
+/**
+ * Normalizes a public signal to a string that `BigInt()` accepts.
+ *
+ * Accepts decimal strings, `bigint`, `number`, unprefixed hex (any string with a-f letters),
+ * and `0x`/`0X`-prefixed hex. Prefixed and unprefixed hex are converted to decimal strings.
+ *
+ * @param signal - A public signal as a BigNumberish value
+ * @returns The signal as a string; decimal inputs are returned unchanged
+ */
+export function normalizePublicSignal(signal: BigNumberish): string {
+  const value = String(signal);
+  if (/^0x/i.test(value)) {
+    return BigInt(value).toString();
+  }
+  return /[a-f]/i.test(value) ? BigInt('0x' + value).toString() : value;
 }
