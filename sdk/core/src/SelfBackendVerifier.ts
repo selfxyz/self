@@ -24,7 +24,7 @@ import {
   VerifierContractError,
 } from './errors/index.js';
 import { IConfigStorage } from './store/interface.js';
-import { unpackForbiddenCountriesList } from './utils/utils.js';
+import { normalizePublicSignal, unpackForbiddenCountriesList } from './utils/utils.js';
 import { checkCircuitTimestamp, DEFAULT_MAX_PROOF_AGE_SECONDS } from './utils/timestamp.js';
 import { BigNumberish } from 'ethers';
 
@@ -107,9 +107,7 @@ export class SelfBackendVerifier {
       });
     }
 
-    const publicSignals = pubSignals
-      .map(String)
-      .map((x) => (/[a-f]/g.test(x) && x.length > 0 ? '0x' + x : x));
+    const publicSignals = pubSignals.map(normalizePublicSignal);
     //check if user context hash matches
     const userContextHashInCircuit = BigInt(
       publicSignals[discloseIndices[attestationId].userIdentifierIndex]
