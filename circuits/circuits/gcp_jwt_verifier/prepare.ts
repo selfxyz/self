@@ -11,7 +11,7 @@
  */
 
 import * as fs from 'fs';
-import * as forge from 'node-forge';
+import forge from 'node-forge';
 import { generateJWTVerifierInputs } from '@zk-email/jwt-tx-builder-helpers/src/input-generators.js';
 import type { RSAPublicKey } from '@zk-email/jwt-tx-builder-helpers/src/types.js';
 
@@ -148,38 +148,15 @@ function signatureToChunks(signature: Buffer): string[] {
   const chunkSize = 120; // bits (circuit parameter n=120)
   const k = 35; // number of chunks (circuit parameter k=35 for RSA-4096)
 
+  if (sigBigInt >> BigInt(chunkSize * k)) {
+    throw new Error(
+      `Signature of ${signature.length * 8} bits does not fit in ${k} chunks of ${chunkSize} bits`
+    );
+  }
+
   for (let i = 0; i < k; i++) {
     const shift = BigInt(i * chunkSize);
     const mask = (BigInt(1) << BigInt(chunkSize)) - BigInt(1);
-    const chunk = (sigBigInt >> shift) & mask;
-    chunks.push(chunk.toString());
-  }
-
-  return chunks;
-}
-
-/**
- * Re-chunk signature from library format (n=121, k=17) to circuit format (n=120, k=35)
- * ZK-Email's JWT library uses 121-bit chunks (RSA-2048), but our circuit uses 120-bit chunks (RSA-4096)
- */
-function rechunkSignatureToK35(signatureChunks: string[]): string[] {
-  // Reconstruct BigInt from library's 121-bit chunks (k=17)
-  let sigBigInt = BigInt(0);
-  const libraryChunkSize = 121; // JWT library uses 121-bit chunks
-
-  for (let i = 0; i < signatureChunks.length; i++) {
-    const chunk = BigInt(signatureChunks[i]);
-    sigBigInt += chunk << BigInt(i * libraryChunkSize);
-  }
-
-  // Re-chunk as 120-bit chunks for circuit (k=35)
-  const chunks: string[] = [];
-  const circuitChunkSize = 120; // Circuit uses 120-bit chunks
-  const k = 35; // Circuit expects 35 chunks for RSA-4096
-
-  for (let i = 0; i < k; i++) {
-    const shift = BigInt(i * circuitChunkSize);
-    const mask = (BigInt(1) << BigInt(circuitChunkSize)) - BigInt(1);
     const chunk = (sigBigInt >> shift) & mask;
     chunks.push(chunk.toString());
   }
@@ -419,8 +396,7 @@ async function main() {
       root_pubkey: pubkeyToChunks(rootCert.publicKey),
 
       // Signatures (chunked for RSA circuit)
-      // JWT signature comes from library as n=121,k=17, re-chunk to n=120,k=35 for circuit
-      jwt_signature: rechunkSignatureToK35(jwtInputs.signature),
+      jwt_signature: signatureToChunks(Buffer.from(jwtSigB64, 'base64url')),
       leaf_signature: signatureToChunks(leafCert.signature),
       intermediate_signature: signatureToChunks(intermediateCert.signature),
 
