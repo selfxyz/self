@@ -109,7 +109,6 @@ Group changes into categories based on what was modified:
 - **WebView app** — changes under `packages/webview-app/`
 - **WebView bridge** — changes under `packages/webview-bridge/`
 - **KMP SDK** — changes under `packages/kmp-sdk/`
-- **Native shells** — changes under `packages/native-shell-android/` or `packages/native-shell-ios/`
 - **RN SDK** — changes under `packages/rn-sdk/`
 - **Noir circuits** — changes under `noir/` or `circuits/`
 - **Contracts** — changes under `contracts/`
@@ -170,13 +169,13 @@ Output the complete PR body using this format:
 Omit the "Linear Issues" section if none were found.
 Omit the "Figma" section if no Figma links were found.
 
-If the diff touches native paths (`app/`, `packages/native-shell-*`, `packages/kmp-sdk/`, iOS/Android project files), append this checklist to the Test Plan section:
+If the diff touches native paths (`app/`, `packages/kmp-sdk/`, iOS/Android project files), append this checklist to the Test Plan section:
 
 ```markdown
 ### Native Consolidation Checklist
 
 - [ ] CONTRACTS.md reviewed - no unintended contract changes
-- [ ] Layer 1 bridge contract tests pass (`cd app && yarn jest:run` / `yarn workspace @selfxyz/rn-sdk-test-app test`)
+- [ ] Layer 1 bridge contract tests pass (`cd app && yarn jest:run`)
 - [ ] Layer 3 builds pass (app iOS, RN test app iOS, RN test app Android)
 - [ ] Layer 4 manual smoke test signed off (if consolidation PR)
 - [ ] No new native business logic added (logic belongs in TypeScript)

@@ -118,12 +118,6 @@ jobs:
       - name: Install Dependencies
         uses: ./.github/actions/pnpm-install
 
-      - name: Install SwiftLint
-        run: |
-          curl -sL "https://github.com/realm/SwiftLint/releases/download/0.57.1/swiftlint_linux.zip" -o /tmp/swiftlint.zip
-          unzip -o /tmp/swiftlint.zip -d /tmp/swiftlint
-          sudo install /tmp/swiftlint/swiftlint /usr/local/bin/swiftlint
-
       - name: Cache Turbo
         uses: ./.github/actions/cache-turbo
         with:
@@ -139,9 +133,7 @@ jobs:
         run: echo "Linting completed successfully!"
 
   workspace-format-check:
-    # TODO: back to ubuntu-latest once SwiftLint is upgraded; the 0.57.1 Linux binary
-    # needs libxml2.so.2, which ubuntu-26.04 no longer ships.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -159,12 +151,6 @@ jobs:
 
       - name: Install Dependencies
         uses: ./.github/actions/pnpm-install
-
-      - name: Install SwiftLint
-        run: |
-          curl -sL "https://github.com/realm/SwiftLint/releases/download/0.57.1/swiftlint_linux.zip" -o /tmp/swiftlint.zip
-          unzip -o /tmp/swiftlint.zip -d /tmp/swiftlint
-          sudo install /tmp/swiftlint/swiftlint /usr/local/bin/swiftlint
 
       - name: Cache Turbo
         uses: ./.github/actions/cache-turbo

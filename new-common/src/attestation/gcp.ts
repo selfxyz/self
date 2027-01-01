@@ -136,7 +136,7 @@ export function validatePKIToken(
   verified: boolean;
 } {
   const [encodedHeader, encodedPayload, encodedSignature] = attestationToken.split('.');
-  const header = JSON.parse(forge.util.decodeUtf8(forge.util.decode64(encodedHeader)));
+  const header = JSON.parse(base64UrlDecodeToString(encodedHeader));
   if (header.alg !== 'RS256') throw new Error(`Invalid alg: ${header.alg}`);
 
   const x5c = header.x5c;
